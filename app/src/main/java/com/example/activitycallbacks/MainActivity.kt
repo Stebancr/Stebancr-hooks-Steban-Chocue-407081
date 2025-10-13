@@ -1,20 +1,93 @@
 package com.example.activitycallbacks
 
 import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlin.random.Random
 
-class MainActivity : AppCompatActivity() {
+
+class MainActivity : ComponentActivity() {
+    private var randomNumber by mutableStateOf(0)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        if (savedInstanceState != null) {
+            randomNumber = savedInstanceState.getInt(RANDOM_NUMBER, 0)
+        }
+        setContent {
+            SaveAndRestoreTheme {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier
+                            .padding(innerPadding)
+                            .fillMaxWidth()
+                    ) {
+                        Button(
+                            onClick = {
+                                randomNumber = generateRandomNumber()
+                            }
+                        ) {
+                            Text(
+                                text = stringResource(id = R.string.generate_random_number),
+                                fontSize = 18.sp
+                            )
+                        }
+
+                        Text(
+                            text = stringResource(
+                                id = R.string.random_number_message,
+                                randomNumber
+                            ),
+                            fontSize = 18.sp
+                        )
+                    }
+                }
+            }
         }
     }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(RANDOM_NUMBER, randomNumber)
+    }
+    companion object {
+        private const val RANDOM_NUMBER = "RANDOM_NUMBER"
+    }
+}
+@Composable
+fun Greeting(name: String, modifier: Modifier = Modifier) {
+    Text(
+        text = "Hello $name!",
+        modifier = modifier
+    )
+}
+@Preview(showBackground = true)
+@Composable
+fun GreetingPreview() {
+    SaveAndRestoreTheme {
+        Greeting("Android")
+    }
+}
+private fun generateRandomNumber(): Int {
+    return Random.nextInt(0, 1000)
 }
