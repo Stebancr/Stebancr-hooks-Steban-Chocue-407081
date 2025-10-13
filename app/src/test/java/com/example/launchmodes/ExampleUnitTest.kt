@@ -1,4 +1,4 @@
-package com.example.activitycallbacks
+package com.example.launchmodes
 
 import org.junit.Test
 
