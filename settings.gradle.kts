@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "activitycallbacks"
+rootProject.name = "Register For Activity Result"
 include(":app")
  

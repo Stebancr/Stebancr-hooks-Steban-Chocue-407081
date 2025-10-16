@@ -1,4 +1,4 @@
-package com.example.activitycallbacks
+package com.example.registerforactivityresult
 
 import org.junit.Test
 
